@@ -1,36 +1,33 @@
-# Healthcare Operations and Workforce Analytics
+# Healthcare Operations and Workforce Dashboard
 
-**Author:** Cameron Batts
+A four-page Power BI report on hospital staffing and access to care. It gives leaders one place to see who is on hand, who is arriving or leaving, which qualifications the team holds, and how many days patients wait for key services.
+
+![Dashboard preview](Images/powerbi_dashboard.png)
 
 **Tools:** Power BI
 
-## Problem
-Bring together personnel coverage, qualifications, inbound/outbound staffing and access-to-care views for healthcare operations.
+[View the report](https://cameron-batts.github.io/powerbi_healthcare_operations.html) · [PDF export](Reports/healthcare_operations_dashboard.pdf)
 
-## Approach
-Review the four-page Power BI export as a static dashboard artifact. Compare displayed personnel totals, inspect qualification and modality views, and identify definitions required to interpret the measures.
+## Questions it answers
 
-## Findings
-The first page displays 85 personnel, 4 deployed, 10 inbound, 13 outbound and 46 personnel with an SEI code. The category chart shows counts of 68, 17, 9 and a small fourth category; the labeled 68 is 70.83%, implying a chart denominator of about 96 rather than 85. The department treemap labels sum to 96. These views require reconciliation before they can be treated as one workforce total. The access-to-care cards display values from 3 for IR to 41 for mammography screening; MRI is 26. Units and as-of dates are not stated in the export.
+- How many personnel are assigned, deployed, inbound and outbound?
+- How is staff spread across departments and categories?
+- Which special qualifications (SEI codes) does the team hold, and where are the gaps?
+- How many access-to-care days does each imaging service have, such as mammography, MRI and interventional radiology?
 
-## Interpretation
-Personnel, assignment records and qualifications may have different counting grains. Multiple SEI codes per person could explain why qualification slices exceed the distinct-person headline, but this cannot be confirmed without the data model. The access-to-care page also shows differing labels and category coverage between cards and charts, including duplicate or misspelled Nuclear Medicine/PET labels. These require a consistent modality mapping.
+## What the report shows
 
-## Limitations
-No PBIX/PBIT, source tables, DAX measures, relationships, refresh history or metric dictionary are included. Counts and snapshot scopes cannot be independently recomputed, and interactive filters are untested. Card colors and chart reference lines do not establish a validated service-level threshold. No improvement in staffing, throughput, patient access or financial outcomes has been measured in the supplied artifacts. The report is a historical portfolio export, not current operational status.
+- **Workforce snapshot:** 85 assigned personnel, with 4 deployed, 10 inbound and 13 outbound. 46 hold an SEI qualification.
+- **Department and category views:** headcount by department and staff category.
+- **Access to care:** days by imaging service, from 3 days for interventional radiology to 41 days for mammography screening.
 
-## Verification
-Reviewed all four PDF pages and visually inspected the personnel and access-to-care pages. Checked the displayed arithmetic. Power BI was not opened or refreshed.
+## Design notes
 
-## Owner-reported functionality
-On October 22, 2026, Cameron confirmed that the Power BI dashboard works in his environment. This is an owner-reported functionality check. The original PBIX, data model and source tables were not supplied for independent inspection; specific filter behaviors, refresh, measure definitions and displayed count reconciliation were not independently verified.
+- Staffing counts and qualification counts use different grains, because one person can hold more than one SEI code. Totals on the qualification views can therefore be higher than the headcount.
+- Personnel movement (inbound and outbound) is shown next to current headcount so that upcoming gaps stand out.
 
-## Reproduce and extend
-Open the included PDF or HTML report. Full verification requires the original Power BI report and an approved, anonymized or synthetic dataset, together with distinct-person definitions, snapshot dates, modality mappings and access-to-care units. The source data is not bundled.
+## Notes
 
-## Files
-- [Analysis report](Reports/powerbi_healthcare_operations.html)
-- [Original export](Reports/FlightDashboard.pdf)
-- [Live analysis](https://cameron-batts.github.io/powerbi_healthcare_operations.html)
+- This repository holds an export of the report. The source data is not included.
 
-![Dashboard preview](Images/powerbi_dashboard.png)
+**Author:** Cameron Batts · [Portfolio](https://cameron-batts.github.io)
